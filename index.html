@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description"
+        content="Movimento: treinamento personalizado presencial e orientação online com Camila Rocha.">
+    <title>Movimento | Treinamento personalizado</title>
+    <style>
+        :root {
+            --ink: #173b32;
+            --green: #245b46;
+            --lime: #d9f477;
+            --paper: #f7f7ef;
+            --muted: #53665d
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            margin: 0;
+            background: var(--paper);
+            color: var(--ink);
+            font: 16px/1.65 system-ui, sans-serif
+        }
+
+        a {
+            color: inherit
+        }
+
+        a:focus-visible,
+        button:focus-visible {
+            outline: 3px solid #a66b18;
+            outline-offset: 5px
+        }
+
+        header {
+            max-width: 1200px;
+            margin: auto;
+            padding: 22px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        .brand {
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 25px;
+            letter-spacing: -1.5px;
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .mark {
+            background: var(--green);
+            color: var(--lime);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center
+        }
+
+        nav {
+            display: flex;
+            gap: 25px;
+            align-items: center
+        }
+
+        nav a {
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 650
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 13px 22px;
+            border-radius: 9px;
+            background: var(--lime);
+            color: #173b32;
+            font-weight: 750;
+            text-decoration: none;
+            border: 0;
+            cursor: pointer
+        }
+
+        .btn:hover {
+            background: #c5e85a
+        }
+
+        .dark {
+            background: var(--green);
+            color: white
+        }
+
+        .dark:hover {
+            background: #173b32
+        }
+
+        .wrap {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 32px
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            min-height: 490px;
+            background: var(--ink);
+            color: white;
+            border-radius: 24px;
+            overflow: hidden
+        }
+
+        .hero-copy {
+            padding: 64px 48px;
+            align-self: center
+        }
+
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase
+        }
+
+        .hero .eyebrow {
+            color: var(--lime)
+        }
+
+        h1,
+        h2,
+        h3,
+        p {
+            margin: 0
+        }
+
+        h1 {
+            font-size: clamp(42px, 5.4vw, 76px);
+            line-height: 1.02;
+            letter-spacing: -3px;
+            margin: 20px 0
+        }
+
+        h1 em {
+            color: var(--lime);
+            font-style: normal
+        }
+
+        .hero p {
+            color: #dce8de;
+            max-width: 480px;
+            margin-bottom: 28px
+        }
+
+        .hero-art {
+            min-height: 360px;
+            background: #d9f477;
+            position: relative;
+            display: grid;
+            place-items: center;
+            overflow: hidden
+        }
+
+        .hero-art svg {
+            width: 100%;
+            height: 100%;
+            position: absolute
+        }
+
+        .art-label {
+            position: absolute;
+            bottom: 22px;
+            left: 24px;
+            background: #173b32;
+            color: white;
+            border-radius: 8px;
+            padding: 10px 15px;
+            font-size: 13px
+        }
+
+        .strip {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            padding: 24px 0;
+            border-bottom: 1px solid #d9e0d5;
+            font-weight: 650;
+            font-size: 14px
+        }
+
+        .section {
+            padding: 76px 0
+        }
+
+        .section h2 {
+            font-size: clamp(30px, 4vw, 46px);
+            line-height: 1.13;
+            letter-spacing: -1.6px;
+            margin: 10px 0 14px
+        }
+
+        .intro {
+            color: var(--muted);
+            max-width: 650px;
+            margin-bottom: 30px
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px
+        }
+
+        .plan {
+            background: white;
+            border: 1px solid #dce3d9;
+            border-radius: 18px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start
+        }
+
+        .plan:nth-child(2) {
+            background: #eaf0e5
+        }
+
+        .num {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--green);
+            letter-spacing: 1px
+        }
+
+        .plan h3 {
+            font-size: 27px;
+            margin: 12px 0
+        }
+
+        .plan p {
+            color: var(--muted)
+        }
+
+        .price {
+            font-size: 38px;
+            font-weight: 850;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
+            margin: 20px 0
+        }
+
+        .price small {
+            font-size: 15px;
+            letter-spacing: 0;
+            font-weight: 500
+        }
+
+        .plan .btn {
+            margin-top: auto
+        }
+
+        .plan ul {
+            padding-left: 20px;
+            margin: 0 0 25px
+        }
+
+        .how {
+            background: #e8eee3;
+            border-radius: 20px;
+            padding: 38px
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 30px
+        }
+
+        .step b {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--green);
+            color: white;
+            margin-bottom: 12px
+        }
+
+        .step h3 {
+            margin-bottom: 8px
+        }
+
+        .step p {
+            color: var(--muted)
+        }
+
+        .contact {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+            align-items: start
+        }
+
+        .contact-box {
+            background: var(--ink);
+            color: white;
+            padding: 30px;
+            border-radius: 18px
+        }
+
+        .contact-box p {
+            margin: 12px 0;
+            color: #dce8de
+        }
+
+        .email {
+            overflow-wrap: anywhere;
+            font-weight: 700;
+            color: var(--lime)
+        }
+
+        .note {
+            font-size: 13px
+        }
+
+        .contact-box button {
+            margin-top: 12px
+        }
+
+        footer {
+            border-top: 1px solid #d9e0d5;
+            padding: 28px 0;
+            color: var(--muted);
+            font-size: 13px
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap
+        }
+
+        @media(max-width:760px) {
+            header {
+                padding: 16px 20px;
+                flex-wrap: wrap
+            }
+
+            nav {
+                gap: 15px;
+                flex-wrap: wrap
+            }
+
+            nav .btn {
+                padding: 8px 12px
+            }
+
+            .wrap {
+                padding: 0 18px
+            }
+
+            .hero,
+            .cards,
+            .contact,
+            .steps {
+                grid-template-columns: 1fr
+            }
+
+            .hero-copy {
+                padding: 38px 25px
+            }
+
+            .hero-art {
+                min-height: 310px
+            }
+
+            .strip {
+                flex-wrap: wrap;
+                justify-content: flex-start
+            }
+
+            .section {
+                padding: 48px 0
+            }
+
+            .how {
+                padding: 24px
+            }
+
+            .plan {
+                padding: 24px
+            }
+
+            h1 {
+                letter-spacing: -2px
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">↗</span> movimento.</a>
+        <nav aria-label="Navegação principal"><a href="#modalidades">Modalidades</a><a href="#como-funciona">Como
+                funciona</a><a class="btn dark" href="#contato">Contato</a></nav>
+    </header>
+    <main class="wrap" id="inicio">
+        <section class="hero">
+            <div class="hero-copy"><span class="eyebrow">Treinamento personalizado · Camila Rocha</span>
+                <h1>Seu ritmo.<br>Seu caminho.<br><em>Seu movimento.</em></h1>
+                <p>Comece ou organize sua rotina de exercícios com acompanhamento que respeita seus objetivos, sua
+                    experiência e seu dia a dia.</p><a class="btn" href="#contato">Vamos conversar <span
+                        aria-hidden="true">↗</span></a>
+            </div>
+            <div class="hero-art"><svg viewBox="0 0 500 490" role="img" aria-labelledby="art-title"
+                    preserveAspectRatio="xMidYMid slice">
+                    <title id="art-title">Ilustração estilizada de uma pessoa praticando corrida</title>
+                    <circle cx="260" cy="235" r="180" fill="#c4e45e" />
+                    <circle cx="260" cy="235" r="145" fill="none" stroke="#a9cb4a" stroke-width="2" />
+                    <path d="M0 420 Q250 350 500 420 M0 450 Q250 380 500 450" fill="none" stroke="#a9cb4a"
+                        stroke-width="2" />
+                    <g stroke="#173b32" stroke-linecap="round" stroke-linejoin="round" fill="none">
+                        <path d="M220 240 L170 320 100 370" stroke-width="32" />
+                        <path d="M250 250 L325 310 390 290" stroke-width="32" />
+                        <path d="M225 155 L170 210 110 180" stroke-width="22" />
+                        <path d="M260 155 L320 195 355 140" stroke-width="22" />
+                    </g>
+                    <path d="M215 145 Q245 125 275 150 L270 245 Q240 275 207 242Z" fill="#f7f7ef" />
+                    <circle cx="257" cy="100" r="33" fill="#b97550" />
+                    <path d="M225 98 Q210 52 258 62 Q295 63 291 102 L273 85 Q245 105 225 98" fill="#173b32" />
+                    <path d="M224 76 Q190 52 178 88 Q183 115 218 105" fill="#173b32" />
+                    <path d="M83 373 l35 -12 13 18 -43 20Z M382 278 l37 -8 9 19 -43 15Z" fill="#f7f7ef" />
+                    <path d="M65 120h70 M48 145h45 M365 350h75" stroke="#245b46" stroke-width="4"
+                        stroke-linecap="round" />
+                </svg><span class="art-label">Um passo de cada vez.</span></div>
+        </section>
+        <div class="strip"><span>✳ Para adultos e iniciantes</span><span>✳ Presencial e online</span><span>✳ Respeito ao
+                seu ritmo</span></div>
+        <section class="section" id="modalidades"><span class="eyebrow">01 / Modalidades e planos</span>
+            <h2>Encontre seu jeito de treinar.</h2>
+            <p class="intro">Conheça as duas modalidades oferecidas por Camila Rocha. A escolha do plano acontece após
+                uma conversa inicial.</p>
+            <div class="cards">
+                <article class="plan"><span class="num">01 — PRESENCIAL</span>
+                    <h3>Acompanhamento presencial</h3>
+                    <p>Treine com orientação próxima durante as sessões e acompanhamento dos exercícios.</p>
+                    <div class="price"><small>A partir de</small><br>R$ 400<small>/mês</small></div>
+                    <ul>
+                        <li>Duas sessões semanais</li>
+                        <li>Orientação durante os exercícios</li>
+                    </ul><a class="btn dark" href="#contato">Conversar sobre presencial ↗</a>
+                </article>
+                <article class="plan"><span class="num">02 — ONLINE</span>
+                    <h3>Orientação online</h3>
+                    <p>Receba orientação para organizar seus exercícios com flexibilidade na rotina.</p>
+                    <div class="price"><small>A partir de</small><br>R$ 150<small>/mês</small></div>
+                    <ul>
+                        <li>Orientação a distância</li>
+                        <li>Organização da rotina de exercícios</li>
+                    </ul><a class="btn dark" href="#contato">Conversar sobre online ↗</a>
+                </article>
+            </div>
+        </section>
+        <section class="how" id="como-funciona"><span class="eyebrow">02 / Primeiro passo</span>
+            <h2>Tudo começa com uma conversa.</h2>
+            <div class="steps">
+                <article class="step"><b>1</b>
+                    <h3>Conte seus objetivos</h3>
+                    <p>Converse com Camila sobre sua rotina, experiência e o que deseja alcançar.</p>
+                </article>
+                <article class="step"><b>2</b>
+                    <h3>Confira a disponibilidade</h3>
+                    <p>Verifiquem juntos os horários e a modalidade mais adequada.</p>
+                </article>
+                <article class="step"><b>3</b>
+                    <h3>Escolha com tranquilidade</h3>
+                    <p>Depois da conversa, vocês podem definir o plano. Não há contratação automática pelo site.</p>
+                </article>
+            </div>
+        </section>
+        <section class="section contact" id="contato">
+            <div><span class="eyebrow">03 / Contato</span>
+                <h2>Pronto para começar?</h2>
+                <p class="intro">O primeiro contato serve para conhecer seus objetivos e verificar a disponibilidade
+                    antes de escolher um plano.</p>
+                <h3>Horários de atendimento</h3>
+                <p>Segunda a sexta-feira<br>Das 6h às 10h e das 17h às 21h.</p>
+            </div>
+            <div class="contact-box">
+                <h3>Camila Rocha · Personal trainer</h3>
+                <p>Contato demonstrativo</p><span class="email"
+                    id="email">contato@movimentotreino.example</span><br><button class="btn" id="copy"
+                    type="button">Copiar e-mail</button>
+                <p id="status" role="status" class="note"></p>
+                <p class="note">Este endereço é fictício e não recebe mensagens. Nenhuma contratação ou envio de dados é
+                    realizado nesta página.</p>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="wrap"><strong>movimento. — Treinamento personalizado</strong><span>Projeto acadêmico - empresa e
+                informações fictícias.</span></div>
+    </footer>
+    <script>document.getElementById('copy').addEventListener('click', async () => {const email = document.getElementById('email').textContent; const status = document.getElementById('status'); try {await navigator.clipboard.writeText(email); status.textContent = 'E-mail demonstrativo copiado.'} catch (e) {const r = document.createRange(); r.selectNodeContents(document.getElementById('email')); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); status.textContent = 'E-mail selecionado. Use Ctrl+C ou a opção Copiar.'} });</script>
+</body>
+
+</html>
